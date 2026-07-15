@@ -7,11 +7,179 @@
   }
 
   body {
-    @apply font-sans text-ink-800 bg-ink-50 antialiased;
+    @apply font-sans text-ink-800 antialiased;
+    background-color: #f8fafc;
+    background-image:
+      linear-gradient(rgba(14, 165, 233, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(14, 165, 233, 0.025) 1px, transparent 1px);
+    background-size: 32px 32px;
   }
 }
 
 @layer components {
+  /* ───── 玻璃拟态 ───── */
+
+  .glass-light {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.5) inset,
+      0 4px 24px -8px rgba(0, 0, 0, 0.12);
+  }
+
+  .glass-dark {
+    background: rgba(12, 74, 110, 0.42);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(125, 211, 252, 0.15);
+    box-shadow:
+      0 1px 0 0 rgba(186, 230, 253, 0.1) inset,
+      0 4px 20px -6px rgba(0, 0, 0, 0.4);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.6) inset,
+      0 2px 12px -4px rgba(2, 132, 199, 0.1);
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .glass-card:hover {
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.7) inset,
+      0 8px 32px -8px rgba(2, 132, 199, 0.2);
+  }
+
+  .glass-pill {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px) saturate(140%);
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  /* ───── 3D 交互 ───── */
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .card-3d {
+    transform-style: preserve-3d;
+    transition:
+      transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 0.4s ease;
+  }
+
+  .card-3d:hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow: 0 20px 40px -12px rgba(2, 132, 199, 0.25), 0 1px 0 0 rgba(255, 255, 255, 0.6) inset;
+  }
+
+  .card-3d:hover .card-3d-float {
+    transform: translateZ(30px);
+  }
+
+  /* ───── 渐变发光边框 ───── */
+
+  .glow-border {
+    position: relative;
+  }
+
+  .glow-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.4), rgba(250, 204, 21, 0.2));
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* ───── 侧边栏渐变 ───── */
+
+  .sidebar-gradient {
+    background:
+      radial-gradient(ellipse at 70% 0%, rgba(14, 165, 233, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 30% 100%, rgba(7, 89, 133, 0.3) 0%, transparent 50%),
+      linear-gradient(180deg, #082f49 0%, #0c4a6e 60%, #075985 100%);
+  }
+
+  /* ───── 头部玻璃 ───── */
+
+  .header-glass {
+    position: relative;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.6) inset,
+      0 1px 3px 0 rgba(0, 0, 0, 0.04);
+  }
+
+  .header-glass::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(14, 165, 233, 0.3) 30%, rgba(250, 204, 21, 0.2) 70%, transparent 100%);
+  }
+
+  /* ───── 欢迎横幅流动渐变 ───── */
+
+  .welcome-banner {
+    background: linear-gradient(135deg, #082f49, #0c4a6e, #0369a1, #0ea5e9);
+    background-size: 300% 300%;
+    animation: gradient-flow-anim 8s ease infinite;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ───── 极光光球 ───── */
+
+  .aurora-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.4;
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+
+  /* ───── shimmer 骨架屏 ───── */
+
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      rgba(241, 245, 249, 0.4) 25%,
+      rgba(226, 232, 240, 0.6) 50%,
+      rgba(241, 245, 249, 0.4) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* ───── 自定义滚动条 ───── */
+
   .ruyi-scrollbar::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -29,5 +197,18 @@
 
   .ruyi-scrollbar::-webkit-scrollbar-thumb:hover {
     background: rgba(2, 132, 199, 0.55);
+  }
+}
+
+/* ───── 无障碍：减少动画 ───── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .glass-light, .glass-dark, .glass-card, .glass-pill {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }

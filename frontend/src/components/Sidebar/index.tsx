@@ -7,10 +7,13 @@ export function Sidebar() {
   const activeItem = findMenuItem(location.pathname);
 
   return (
-    <aside className="w-60 flex-shrink-0 bg-ruyi-950 text-white flex flex-col border-r border-ruyi-800/50 shadow-ruyi">
+    <aside className="w-60 flex-shrink-0 sidebar-gradient text-white flex flex-col shadow-ruyi-lg relative overflow-hidden">
+      {/* Top glow orb */}
+      <div className="aurora-blob w-40 h-40 bg-ruyi-400 animate-aurora-1" style={{ top: '-60px', right: '-40px' }} />
+
       {/* Logo */}
-      <div className="h-16 flex items-center px-5 border-b border-ruyi-800/50 bg-ruyi-gradient">
-        <div className="w-9 h-9 rounded-lg bg-white/10 backdrop-blur flex items-center justify-center mr-3 border border-white/20">
+      <div className="h-16 flex items-center px-5 border-b border-white/10 glass-dark relative z-10">
+        <div className="w-9 h-9 rounded-xl bg-white/10 backdrop-blur flex items-center justify-center mr-3 border border-white/20 glow-border">
           <Icon name="cloud" className="text-gold-300 text-xl" />
         </div>
         <div>
@@ -20,7 +23,7 @@ export function Sidebar() {
       </div>
 
       {/* Menu */}
-      <nav className="flex-1 overflow-y-auto ruyi-scrollbar py-4">
+      <nav className="flex-1 overflow-y-auto ruyi-scrollbar py-4 relative z-10">
         {menuGroups.map((group) => (
           <div key={group} className="mb-5">
             <div className="px-5 mb-2 text-xs text-ruyi-300 font-medium tracking-wider">
@@ -35,14 +38,19 @@ export function Sidebar() {
                       to={item.path}
                       end={item.path === '/'}
                       className={`
-                        w-full flex items-center px-5 py-3 text-sm transition-all duration-200
+                        w-full flex items-center px-5 py-3 text-sm transition-all duration-300 relative
                         ${activeItem?.id === item.id
-                          ? 'bg-ruyi-800/60 text-gold-300 border-r-2 border-gold-400 font-medium'
-                          : 'text-ruyi-100 hover:bg-ruyi-900/70 hover:text-white'
+                          ? 'bg-ruyi-800/50 text-gold-300 font-medium backdrop-blur-sm'
+                          : 'text-ruyi-100 hover:bg-white/5 hover:text-white'
                         }
                       `}
                     >
-                      <Icon name={item.icon} className="mr-3 text-lg opacity-90" />
+                      {activeItem?.id === item.id && (
+                        <span
+                          className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-7 rounded-r-full bg-gradient-to-b from-gold-300 to-gold-500 shadow-glow-gold"
+                        />
+                      )}
+                      <Icon name={item.icon} className={`mr-3 text-lg ${activeItem?.id === item.id ? 'opacity-100' : 'opacity-80'}`} />
                       <span>{item.label}</span>
                     </NavLink>
                   </li>
@@ -53,8 +61,8 @@ export function Sidebar() {
       </nav>
 
       {/* Bottom */}
-      <div className="p-4 border-t border-ruyi-800/50">
-        <div className="rounded-lg bg-ruyi-900/50 p-3 border border-ruyi-800/50">
+      <div className="p-4 border-t border-white/10 relative z-10">
+        <div className="rounded-lg glass-dark p-3">
           <div className="flex items-center text-xs text-ruyi-200 mb-2">
             <Icon name="info" className="mr-1.5 text-sm" />
             <span>版本信息</span>

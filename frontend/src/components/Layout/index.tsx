@@ -1,6 +1,6 @@
-import { Outlet } from 'react-router-dom';
 import { Sidebar } from '../Sidebar';
 import { Header } from '../Header';
+import { AnimatedOutlet } from '../AnimatedOutlet';
 
 export function Layout() {
   return (
@@ -9,7 +9,7 @@ export function Layout() {
       <div className="flex-1 flex flex-col min-w-0">
         <Header />
         <main className="flex-1 overflow-y-auto ruyi-scrollbar p-6">
-          <Outlet />
+          <AnimatedOutlet />
         </main>
       </div>
     </div>

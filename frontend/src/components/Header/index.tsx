@@ -7,7 +7,7 @@ export function Header() {
   const item = findMenuItem(location.pathname);
 
   return (
-    <header className="h-16 flex-shrink-0 bg-white/90 backdrop-blur border-b border-ink-200 flex items-center justify-between px-6 shadow-sm z-10">
+    <header className="h-16 flex-shrink-0 header-glass flex items-center justify-between px-6 z-10">
       <div className="flex items-center text-ink-500 text-sm">
         <Icon name="home" className="mr-1.5 text-base text-ruyi-500" />
         <span className="text-ruyi-600 font-medium">首页</span>
@@ -20,21 +20,21 @@ export function Header() {
           <input
             type="text"
             placeholder="搜索菜单、功能..."
-            className="w-56 h-9 pl-9 pr-4 rounded-full bg-ink-50 border border-ink-200 text-sm text-ink-700 placeholder:text-ink-400 focus:outline-none focus:border-ruyi-400 focus:ring-2 focus:ring-ruyi-100 focus:w-72 transition-all"
+            className="w-56 h-9 pl-9 pr-4 rounded-full glass-light text-sm text-ink-700 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-ruyi-200 focus:w-72 transition-all"
           />
           <Icon name="search" className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400 text-lg" />
         </div>
 
-        <button className="relative p-2 rounded-full hover:bg-ink-50 text-ink-500 transition-colors">
+        <button className="relative p-2 rounded-full hover:bg-ruyi-50 text-ink-500 hover:text-ruyi-600 transition-all active:scale-90">
           <Icon name="notifications" className="text-xl" />
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white" />
+          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white animate-pulse" />
         </button>
 
-        <button className="p-2 rounded-full hover:bg-ink-50 text-ink-500 transition-colors">
+        <button className="p-2 rounded-full hover:bg-ruyi-50 text-ink-500 hover:text-ruyi-600 transition-all active:scale-90">
           <Icon name="dark_mode" className="text-xl" />
         </button>
 
-        <div className="flex items-center gap-3 pl-4 border-l border-ink-200">
+        <div className="flex items-center gap-3 pl-4 border-l border-ink-200/60">
           <div className="w-9 h-9 rounded-full bg-ruyi-gradient flex items-center justify-center text-white font-medium shadow-glow">
             in
           </div>
